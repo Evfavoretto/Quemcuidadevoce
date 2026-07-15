@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Diagnóstico Quem Cuida de Você? Descubra o lugar emocional que influencia a forma como você cuida dos outros e recebe cuidado." />
+  <meta name="theme-color" content="#F6F1E9" />
+  <title>Diagnóstico Quem Cuida de Você?</title>
+
+  <style>
+    :root {
+      --cream: #f7f2ea;
+      --cream-2: #fbf8f3;
+      --paper: #fffdf9;
+      --sage: #9faa91;
+      --sage-dark: #718168;
+      --sage-soft: #dfe6d8;
+      --eucalyptus: #c8d2c0;
+      --sand: #e9dccd;
+      --sand-soft: #f1e7dc;
+      --gold: #c5a066;
+      --gold-soft: #ddc7a6;
+      --green-ink: #284138;
+      --green-ink-2: #425a50;
+      --muted: #6d7c74;
+      --line: rgba(86, 106, 94, 0.18);
+      --shadow: 0 18px 45px rgba(60, 75, 67, 0.10);
+      --shadow-soft: 0 10px 28px rgba(60, 75, 67, 0.07);
+      --radius-lg: 30px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--green-ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(233, 220, 205, 0.75), transparent 26%),
+        radial-gradient(circle at 94% 18%, rgba(223, 230, 216, 0.9), transparent 26%),
+        radial-gradient(circle at 86% 88%, rgba(233, 220, 205, 0.65), transparent 25%),
+        linear-gradient(180deg, var(--cream-2), var(--cream));
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 260px;
+      height: 260px;
+      border-radius: 46% 54% 59% 41% / 48% 43% 57% 52%;
+      filter: blur(2px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    body::before {
+      left: -95px;
+      top: 34%;
+      background: rgba(235, 221, 206, 0.75);
+      transform: rotate(18deg);
+    }
+
+    body::after {
+      right: -120px;
+      bottom: 6%;
+      background: rgba(198, 210, 192, 0.75);
+      transform: rotate(-14deg);
+    }
+
+    button,
+    input { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .page-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 52px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding: 0 6px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green-ink-2);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      color: var(--sage-dark);
+    }
+
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: center;
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(120, 139, 128, 0.15);
+      border-radius: 38px;
+      padding: clamp(30px, 5vw, 66px);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      right: -120px;
+      top: -110px;
+      background: radial-gradient(circle, rgba(217, 226, 211, 0.95), rgba(217, 226, 211, 0));
+      border-radius: 50%;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+    }
+
+
+    h1,
+    h2,
+    h3,
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.7rem, 6vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: #223a31;
+      max-width: 760px;
+    }
+
+    .hero-question {
+      margin: 0 0 18px;
+      max-width: 720px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      color: var(--green-ink);
+    }
+
+    .hero-description {
+      margin: 0;
+      max-width: 700px;
+      color: var(--green-ink-2);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .whatsapp-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 24px;
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #a9b49c, #87977e);
+      color: white;
+      box-shadow: 0 13px 26px rgba(111, 129, 103, 0.25);
+    }
+
+    .primary-btn:hover,
+    .whatsapp-btn:hover { transform: translateY(-2px); }
+
+    .secondary-btn {
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--green-ink-2);
+      border: 1px solid var(--line);
+    }
+
+    .hero-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .how-it-works {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .step-card {
+      background: rgba(255, 253, 249, 0.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+    }
+
+    .step-card h3 {
+      margin: 1px 0 6px;
+      font-size: 1.15rem;
+      color: var(--green-ink);
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.94rem;
+    }
+
+    .quiz-shell {
+      margin-top: 26px;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-header h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      color: var(--green-ink);
+    }
+
+    .quiz-header p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 760px;
+    }
+
+    .progress-label {
+      color: var(--sage-dark);
+      font-weight: 700;
+      white-space: nowrap;
+      padding-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #e9eee5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .progress-bar {
+      width: 12.5%;
+      height: 100%;
+      background: linear-gradient(90deg, #c4d0bc, #8ea083);
+      border-radius: inherit;
+      transition: width 280ms ease;
+    }
+
+    .question-card {
+      display: none;
+      animation: fadeUp 260ms ease;
+    }
+
+    .question-card.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-kicker {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+
+    .question-title {
+      margin: 0 0 20px;
+      font-size: clamp(1.55rem, 3vw, 2.4rem);
+      line-height: 1.25;
+      color: var(--green-ink);
+      max-width: 880px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+    }
+
+    .answer-option {
+      position: relative;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 14px;
+      align-items: center;
+      min-height: 66px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--green-ink-2);
+      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+      cursor: pointer;
+    }
+
+    .answer-option:hover {
+      transform: translateY(-1px);
+      border-color: rgba(113, 129, 104, 0.38);
+      background: rgba(247, 250, 244, 0.96);
+    }
+
+    .answer-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fake-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1.5px solid #b6c1b0;
+      background: #fffefa;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 0.9rem;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+
+    .answer-option input:checked + .fake-check {
+      background: var(--sage-dark);
+      border-color: var(--sage-dark);
+    }
+
+    .answer-option input:checked + .fake-check::after { content: "✓"; }
+
+    .answer-option:has(input:checked) {
+      background: #f0f4ed;
+      border-color: rgba(105, 124, 96, 0.48);
+    }
+
+    .quiz-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .validation-message {
+      min-height: 24px;
+      color: #9a6d4a;
+      font-size: 0.92rem;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .result-shell {
+      display: none;
+      margin-top: 26px;
+      background: linear-gradient(145deg, rgba(255,253,249,0.97), rgba(235,241,231,0.96));
+      border: 1px solid rgba(110, 132, 118, 0.18);
+      border-radius: 34px;
+      padding: clamp(28px, 5vw, 54px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .result-shell.active { display: block; animation: fadeUp 320ms ease; }
+
+    .result-shell::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      right: -100px;
+      top: -90px;
+      background: radial-gradient(circle, rgba(220, 231, 215, 0.9), transparent 70%);
+    }
+
+    .result-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .result-badge {
+      min-height: 320px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.66);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .result-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      font-size: 2.9rem;
+      margin: 0 auto 18px;
+    }
+
+    .result-label {
+      text-transform: uppercase;
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-name {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      color: var(--green-ink);
+    }
+
+    .result-copy h2 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--green-ink);
+    }
+
+    .result-copy p {
+      margin: 0;
+      color: var(--green-ink-2);
+      line-height: 1.75;
+      font-size: 1.05rem;
+    }
+
+    .result-copy .result-description {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.3rem, 2.3vw, 1.72rem);
+      line-height: 1.55;
+      color: var(--green-ink);
+      margin-bottom: 18px;
+    }
+
+    .whatsapp-card {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 22px;
+      border: 1px solid rgba(98, 121, 106, 0.16);
+      background: rgba(255,255,255,0.68);
+    }
+
+    .whatsapp-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+      color: var(--green-ink);
+    }
+
+    .whatsapp-card p {
+      margin: 0 0 18px;
+      font-size: 0.98rem;
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #8aa182, #708a69);
+      color: white;
+      box-shadow: 0 12px 26px rgba(93, 120, 86, 0.25);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 24px;
+      font-size: 0.87rem;
+      line-height: 1.6;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .hero,
+      .result-grid { grid-template-columns: 1fr; }
+      .how-it-works { grid-template-columns: 1fr; }
+      .quiz-header { align-items: flex-start; flex-direction: column; }
+      .result-badge { min-height: 260px; }
+    }
+
+    @media (max-width: 620px) {
+      .page-shell { width: min(100% - 18px, 1180px); padding-top: 12px; }
+      .topbar { padding: 0 2px; }
+      .hero { border-radius: 26px; padding: 26px 20px; }
+      h1 { font-size: 2.75rem; }
+      .hero-question { font-size: 1.62rem; }
+      .hero-description { font-size: 0.98rem; line-height: 1.65; }
+      .quiz-shell, .result-shell { border-radius: 24px; padding: 24px 18px; }
+      .question-title { font-size: 1.55rem; }
+      .answer-option { grid-template-columns: 24px 1fr; padding: 14px; align-items: start; }
+      .fake-check { width: 22px; height: 22px; }
+      .quiz-actions { align-items: stretch; }
+      .action-group { width: 100%; margin-left: 0; }
+      .action-group .secondary-btn,
+      .action-group .primary-btn { flex: 1; }
+      .whatsapp-btn { width: 100%; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⌖</span>
+        Método O Seu Lugar®
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Quem Cuida de Você?</h1>
+        <p class="hero-question">Você cuida de todo mundo, mas sente que não tem ninguém cuidando de você?</p>
+        <p class="hero-description">
+          Este diagnóstico vai ajudar você a identificar o lugar emocional que faz com que esteja sempre disponível para os outros, mas tenha dificuldade de pedir ajuda, receber cuidado e se colocar como prioridade.
+        </p>
+        <div class="cta-row">
+          <button class="primary-btn" id="startQuizBtn" type="button">Começar diagnóstico <span aria-hidden="true">→</span></button>
+          <span class="hero-note">São 8 perguntas. Você pode marcar mais de uma alternativa.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works" aria-label="Como funciona">
+      <article class="step-card">
+        <div class="step-number">1</div>
+        <div>
+          <h3>Responda com sinceridade</h3>
+          <p>Marque todas as alternativas que realmente representam você hoje.</p>
+        </div>
+      </article>
+      <article class="step-card">
+        <div class="step-number">2</div>
+        <div>
+          <h3>Descubra seu lugar</h3>
+          <p>Ao final, você verá o lugar emocional que aparece com mais força.</p>
+        </div>
+      </article>
+      <article class="step-card">
+        <div class="step-number">3</div>
+        <div>
+          <h3>Receba a devolutiva</h3>
+          <p>Envie o resultado pelo WhatsApp e receba a explicação completa.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="quiz-shell" id="quizSection" aria-labelledby="quiz-title">
+      <div class="quiz-header">
+        <div>
+          <h2 id="quiz-title">Olhe para o que você vive hoje</h2>
+          <p>Não escolha o que seria ideal. Marque uma, duas, três ou todas as respostas que se aproximam da sua realidade.</p>
+        </div>
+        <div class="progress-label" id="progressLabel">Pergunta 1 de 8</div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <form id="quizForm" novalidate>
+        <div id="questionsContainer"></div>
+
+        <div class="quiz-actions">
+          <div class="validation-message" id="validationMessage" aria-live="polite"></div>
+          <div class="action-group">
+            <button class="secondary-btn" id="prevBtn" type="button">Voltar</button>
+            <button class="primary-btn" id="nextBtn" type="button">Próxima <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="result-shell" id="resultSection" aria-live="polite">
+      <div class="result-grid">
+        <div class="result-badge">
+          <div>
+            <div class="result-icon" id="resultIcon">✦</div>
+            <div class="result-label">Seu lugar emocional hoje</div>
+            <h2 class="result-name" id="resultName">Lugar da Força</h2>
+          </div>
+        </div>
+
+        <div class="result-copy">
+          <h2>Seu resultado breve</h2>
+          <p class="result-description" id="resultDescription"></p>
+          <p>Este é apenas um primeiro olhar sobre o seu resultado.</p>
+
+          <div class="whatsapp-card">
+            <h3>Quer receber sua devolutiva completa?</h3>
+            <p>
+              Envie seu resultado pelo WhatsApp para entender por que esse lugar emocional se formou, como ele influencia sua vida e qual é o primeiro passo concreto para iniciar uma mudança consciente.
+            </p>
+            <a class="whatsapp-btn" id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">◉</span> Quero receber minha devolutiva
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Este diagnóstico oferece uma leitura de autoconhecimento .<br />
+      © <span id="currentYear"></span> Método O Seu Lugar®
+    </footer>
+  </main>
+
+  <script>
+    // OPCIONAL: coloque aqui o seu número com DDI + DDD, somente números.
+    // Exemplo: const WHATSAPP_NUMBER = "554998110445";
+    // Se deixar vazio, o botão abrirá o compartilhamento do WhatsApp sem destinatário fixo.
+    const WHATSAPP_NUMBER = "";
+
+    const places = {
+      excesso: {
+        name: "Lugar do Excesso de Responsabilidade",
+        icon: "⚖",
+        max: 5,
+        description: "Você se acostumou a assumir, organizar e resolver mais do que deveria. Mesmo cansado, continua sustentando pessoas e situações porque sente que, se você parar, tudo pode sair do controle. Por isso, cuida de todos, mas raramente encontra espaço para descansar e também ser cuidado."
+      },
+      forca: {
+        name: "Lugar da Força",
+        icon: "✦",
+        max: 5,
+        description: "Você aprendeu a demonstrar firmeza mesmo quando está cansado, triste ou precisando de apoio. As pessoas enxergam alguém forte, independente e capaz de lidar com tudo, mas nem sempre percebem o que você está vivendo por dentro. Por isso, você está presente para todos, mas pode se sentir sozinho quando é você quem precisa de acolhimento."
+      },
+      utilidade: {
+        name: "Lugar da Utilidade",
+        icon: "◇",
+        max: 5,
+        description: "Você costuma demonstrar amor ajudando, resolvendo e estando disponível para as pessoas. Em muitos momentos, sentir-se necessário também faz você se sentir importante e valorizado. Por isso, oferece muito, mas pode acabar sendo reconhecido mais pelo que faz do que por quem realmente é."
+      },
+      silencio: {
+        name: "Lugar do Silêncio",
+        icon: "☾",
+        max: 4,
+        description: "Você sente muito, mas nem sempre consegue dizer claramente aquilo de que precisa. Em vez de pedir apoio, espera que as pessoas percebam seu cansaço, sua tristeza ou sua necessidade de cuidado. Quando isso não acontece, você se sente esquecido, pouco importante ou emocionalmente sozinho."
+      },
+      controle: {
+        name: "Lugar do Controle",
+        icon: "⌖",
+        max: 4,
+        description: "Você deseja receber ajuda, mas encontra dificuldade para confiar, soltar e permitir que o outro faça do próprio jeito. Muitas vezes, prefere assumir tudo porque acredita que será mais fácil, rápido ou seguro. Por isso, acaba sobrecarregado e com a sensação de que ninguém realmente divide as responsabilidades com você."
+      },
+      culpa: {
+        name: "Lugar da Culpa",
+        icon: "○",
+        max: 5,
+        description: "Você consegue oferecer cuidado, tempo e atenção, mas sente desconforto quando precisa receber. Pedir ajuda, descansar ou colocar suas necessidades em primeiro lugar pode fazer você se sentir egoísta ou um peso para os outros. Por isso, mesmo quando o cuidado está disponível, nem sempre consegue aceitá-lo com tranquilidade."
+      },
+      abandono: {
+        name: "Lugar do Abandono de Si",
+        icon: "⌁",
+        max: 4,
+        description: "Você passou tanto tempo atendendo às necessidades das outras pessoas que foi deixando as suas sempre para depois. Hoje, pode ser mais fácil perceber o que todos precisam do que reconhecer aquilo que você sente, deseja ou necessita. Por isso, cuida de todos, mas se sente cada vez mais distante de si."
+      }
+    };
+
+    const questions = [
+      {
+        text: "Quando alguém próximo de você não está bem, o que geralmente acontece?",
+        answers: [
+          ["Eu assumo a situação e tento resolver, muitas vezes antes mesmo de a pessoa pedir.", "excesso"],
+          ["Mesmo quando não estou bem, deixo o que sinto de lado para conseguir sustentar o outro.", "forca"],
+          ["Sinto que sou importante quando consigo ajudar, orientar ou resolver alguma coisa.", "utilidade"],
+          ["Adio o que eu preciso porque o problema do outro sempre parece mais urgente.", "abandono"]
+        ]
+      },
+      {
+        text: "Quando é você quem precisa de apoio, o que costuma fazer?",
+        answers: [
+          ["Digo que está tudo bem, mesmo quando estou cansado ou emocionalmente abalado.", "forca"],
+          ["Espero que as pessoas percebam o que está acontecendo sem que eu precise explicar.", "silencio"],
+          ["Sinto culpa de pedir ajuda, como se estivesse incomodando ou dando trabalho.", "culpa"],
+          ["Prefiro resolver sozinho porque tenho dificuldade de confiar que o outro fará o que precisa ser feito.", "controle"]
+        ]
+      },
+      {
+        text: "Quando alguém tenta cuidar de você, como você reage?",
+        answers: [
+          ["Fico desconfortável e começo a pensar que estou dando trabalho.", "culpa"],
+          ["Tenho dificuldade de soltar e acabo orientando, acompanhando ou corrigindo a forma como a pessoa está ajudando.", "controle"],
+          ["Diminuo o que estou sentindo e digo que não é nada ou que vai passar.", "forca"],
+          ["Sinto necessidade de retribuir rapidamente, como se não pudesse apenas receber o cuidado.", "utilidade"]
+        ]
+      },
+      {
+        text: "Nos dias em que você já está no seu limite, o que mais acontece?",
+        answers: [
+          ["Continuo fazendo tudo porque sinto que, se eu parar, as coisas não vão funcionar.", "excesso"],
+          ["Fico magoado porque parece que ninguém percebe o quanto estou cansado.", "silencio"],
+          ["Deixo para depois o descanso, a alimentação, uma consulta ou algo importante para mim.", "abandono"],
+          ["Mesmo esgotado, continuo perguntando o que as outras pessoas precisam.", "utilidade"]
+        ]
+      },
+      {
+        text: "Quando você precisa colocar um limite ou dizer “não”, o que acontece?",
+        answers: [
+          ["Acabo dizendo “sim” e depois fico cansado, irritado ou ressentido.", "culpa"],
+          ["Tenho medo de deixar de ser importante, necessário ou lembrado pelas pessoas.", "utilidade"],
+          ["Evito pedir ajuda porque sinto que deveria conseguir dar conta sozinho.", "forca"],
+          ["Prefiro ficar em silêncio para não criar conflito, mas guardo aquilo que me incomodou.", "silencio"]
+        ]
+      },
+      {
+        text: "Dentro das suas relações, quais situações mais se repetem?",
+        answers: [
+          ["As pessoas me procuram para conversar e desabafar, mas poucas perguntam verdadeiramente como eu estou.", "utilidade"],
+          ["Passo a imagem de alguém forte e independente, como se não precisasse de ninguém.", "forca"],
+          ["Costumo sustentar mais responsabilidades práticas e emocionais do que as outras pessoas.", "excesso"],
+          ["Para me sentir seguro, preciso acompanhar, organizar ou controlar o que está acontecendo.", "controle"]
+        ]
+      },
+      {
+        text: "Quando surge um tempo livre para você, o que costuma acontecer?",
+        answers: [
+          ["Sinto culpa por descansar ou fazer alguma coisa somente para mim.", "culpa"],
+          ["Não consigo parar enquanto ainda existe alguma coisa pendente ou alguém precisando de mim.", "excesso"],
+          ["Às vezes, nem sei mais do que gosto, o que desejo ou o que realmente preciso.", "abandono"],
+          ["Mesmo tentando descansar, continuo atento ao que os outros estão fazendo ou precisando.", "controle"]
+        ]
+      },
+      {
+        text: "Quais destas frases mais se aproximam do que você sente hoje?",
+        answers: [
+          ["Eu não quero ser um peso para ninguém.", "culpa"],
+          ["Se eu não fizer, provavelmente ninguém vai fazer.", "excesso"],
+          ["Eu queria que alguém percebesse que eu não estou bem sem que eu precisasse pedir.", "silencio"],
+          ["Eu cuido de tantas coisas que já nem sei mais do que eu preciso.", "abandono"]
+        ]
+      }
+    ];
+
+    const state = { currentQuestion: 0 };
+
+    const questionsContainer = document.getElementById("questionsContainer");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressBar = document.getElementById("progressBar");
+    const validationMessage = document.getElementById("validationMessage");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const quizSection = document.getElementById("quizSection");
+    const resultSection = document.getElementById("resultSection");
+    const resultName = document.getElementById("resultName");
+    const resultDescription = document.getElementById("resultDescription");
+    const resultIcon = document.getElementById("resultIcon");
+    const whatsappBtn = document.getElementById("whatsappBtn");
+
+    function renderQuestions() {
+      questionsContainer.innerHTML = questions.map((question, questionIndex) => {
+        const options = question.answers.map((answer, answerIndex) => {
+          const id = `q${questionIndex}_a${answerIndex}`;
+          return `
+            <label class="answer-option" for="${id}">
+              <input type="checkbox" id="${id}" name="q${questionIndex}" value="${answer[1]}" />
+              <span class="fake-check" aria-hidden="true"></span>
+              <span>${answer[0]}</span>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <section class="question-card ${questionIndex === 0 ? "active" : ""}" data-question="${questionIndex}">
+            <div class="question-kicker">Pergunta ${questionIndex + 1}</div>
+            <h3 class="question-title">${question.text}</h3>
+            <div class="answers">${options}</div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function updateQuestionView() {
+      document.querySelectorAll(".question-card").forEach((card, index) => {
+        card.classList.toggle("active", index === state.currentQuestion);
+      });
+
+      const current = state.currentQuestion + 1;
+      progressLabel.textContent = `Pergunta ${current} de ${questions.length}`;
+      progressBar.style.width = `${(current / questions.length) * 100}%`;
+      prevBtn.classList.toggle("hidden", state.currentQuestion === 0);
+      nextBtn.innerHTML = state.currentQuestion === questions.length - 1
+        ? "Ver meu resultado <span aria-hidden=\"true\">→</span>"
+        : "Próxima <span aria-hidden=\"true\">→</span>";
+      validationMessage.textContent = "";
+    }
+
+    function currentQuestionHasAnswer() {
+      return document.querySelectorAll(`input[name="q${state.currentQuestion}"]:checked`).length > 0;
+    }
+
+    function calculateResult() {
+      const rawScores = Object.keys(places).reduce((acc, key) => {
+        acc[key] = 0;
+        return acc;
+      }, {});
+
+      document.querySelectorAll("#quizForm input:checked").forEach(input => {
+        rawScores[input.value] += 1;
+      });
+
+      const percentages = Object.keys(rawScores).map(key => ({
+        key,
+        score: rawScores[key],
+        percentage: rawScores[key] / places[key].max
+      }));
+
+      percentages.sort((a, b) => {
+        if (b.percentage !== a.percentage) return b.percentage - a.percentage;
+        return b.score - a.score;
+      });
+
+      return percentages[0].key;
+    }
+
+    function showResult(placeKey) {
+      const place = places[placeKey];
+      resultName.textContent = place.name;
+      resultDescription.textContent = place.description;
+      resultIcon.textContent = place.icon;
+
+      const message = `Olá, Evandro. Acabei de fazer o Diagnóstico Quem Cuida de Você? e gostaria de receber minha devolutiva completa. Meu resultado foi: ${place.name}.`;
+      const encodedMessage = encodeURIComponent(message);
+      whatsappBtn.href = WHATSAPP_NUMBER
+        ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`
+        : `https://wa.me/?text=${encodedMessage}`;
+
+      quizSection.classList.add("hidden");
+      resultSection.classList.add("active");
+      resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("startQuizBtn").addEventListener("click", () => {
+      quizSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (!currentQuestionHasAnswer()) {
+        validationMessage.textContent = "Marque pelo menos uma alternativa para continuar.";
+        return;
+      }
+
+      if (state.currentQuestion < questions.length - 1) {
+        state.currentQuestion += 1;
+        updateQuestionView();
+        quizSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        showResult(calculateResult());
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (state.currentQuestion > 0) {
+        state.currentQuestion -= 1;
+        updateQuestionView();
+        quizSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    renderQuestions();
+    updateQuestionView();
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
